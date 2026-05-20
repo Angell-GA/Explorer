@@ -31,14 +31,14 @@ fn main() -> io::Result<()> {
             display_error = false;
         }
 
-        if directory.window_start > 0 {
+        if directory.is_before_window() {
             queue!(out, Print("..."), cursor::MoveToNextLine(1))?;
         }
 
         let window_content = directory.get_window_content();
         for (i, entry) in window_content.iter().enumerate() {
             let entry_display = entry.file_name().unwrap().display();
-            if directory.index - directory.window_start == i {
+            if directory.get_cursor() == i {
                 queue!(out, SetForegroundColor(Color::White), Print("--> "))?;
             }
             if entry.is_file() {
@@ -50,7 +50,7 @@ fn main() -> io::Result<()> {
             queue!(out, Print(entry_display), cursor::MoveToNextLine(1))?;
         }
 
-        if directory.window_end < directory.content.len() {
+        if directory.is_after_window() {
             queue!(out, SetForegroundColor(Color::White), Print("..."), cursor::MoveToNextLine(1))?;
         }
 

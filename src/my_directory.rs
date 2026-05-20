@@ -5,11 +5,11 @@ const WINDOW_SIZE: usize = 12;
 
 pub struct Directory {
     pub path: PathBuf, 
-    pub content: Vec<PathBuf>,
-    pub index: usize,
-    pub window_start: usize,
-    pub window_end: usize,
-    pub show_hidden: bool
+    content: Vec<PathBuf>,
+    index: usize,
+    window_start: usize,
+    window_end: usize,
+    show_hidden: bool
 }
 
 impl Directory {
@@ -96,5 +96,27 @@ impl Directory {
         if self.read_content().is_ok() {
             self.reset_window();
         }
+    }
+
+    pub fn is_before_window(&self) -> bool {
+        if self.window_start > 0 {
+            true
+        }
+        else {
+            false
+        }
+    }
+
+    pub fn is_after_window(&self) -> bool {
+        if self.window_end < self.content.len() {
+            true
+        }
+        else {
+            false
+        }
+    }
+
+    pub fn get_cursor(&self) -> usize {
+        self.index - self.window_start
     }
 }
