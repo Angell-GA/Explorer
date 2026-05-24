@@ -11,6 +11,7 @@ pub mod my_directory;
 
 use my_directory::Directory;
 
+// Simple program for browsing files and getting path to them
 fn main() -> io::Result<()> {
     let cwd = env::current_dir()?;
     let mut directory = Directory::new(cwd);
@@ -25,6 +26,8 @@ fn main() -> io::Result<()> {
     loop {
         queue!(out, Clear(ClearType::All), cursor::MoveTo(0,0), SetForegroundColor(Color::White), Print("Directory: "))?;
         queue!(out, Print(directory.path.display()), cursor::MoveToNextLine(1))?;
+        queue!(out, Print("Use arrows to navigate and Backspace to switch hidden files"), cursor::MoveToNextLine(1))?;
+        queue!(out, Print("ESC to exit"), cursor::MoveToNextLine(1))?;
 
         if display_error {
             queue!(out, SetForegroundColor(Color::Red), Print("Something went wrong!"), SetForegroundColor(Color::White), cursor::MoveToNextLine(1))?;
@@ -85,8 +88,7 @@ fn main() -> io::Result<()> {
 
     execute!(out, LeaveAlternateScreen, cursor::Show)?;
     disable_raw_mode()?;
-
-    println!("Path: {}", directory.path.display());
+    println!("Path: {}", directory.get_current_item().display());
 
     Ok(())
 }

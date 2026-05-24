@@ -119,4 +119,13 @@ impl Directory {
     pub fn get_cursor(&self) -> usize {
         self.index - self.window_start
     }
+
+    pub fn get_current_item(&self) -> PathBuf {
+        if self.content.is_empty() {
+            return self.path.clone();
+        }
+        let mut result = self.path.clone();
+        result.push(self.content[self.index].clone());
+        result
+    }
 }
